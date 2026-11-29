@@ -102,6 +102,20 @@ def test_round_has_all_due_cards_and_a_limited_number_of_new_ones() -> None:
     assert {c["ch"] for c in new} == {"ml", "nn", "cv"}, "new cards are taken from every chapter in turn"
 
 
+def test_new_cards_differ_from_start_to_start() -> None:
+    cards = _call("collect", _modules())
+    rounds = {
+        frozenset(c["id"] for c in _call("queue", cards, {"cards": {}}, TODAY, {"chapters": None, "newMax": 3}, seed=s))
+        for s in range(1, 9)
+    }
+    assert len(rounds) > 1, "a new start must not always bring the same new cards"
+    firsts = {
+        _call("queue", cards, {"cards": {}}, TODAY, {"chapters": ["ml"], "newMax": 1}, seed=s)[0]["id"]
+        for s in range(1, 9)
+    }
+    assert len(firsts) > 1, "not always the first question of a chapter"
+
+
 def test_round_keeps_to_the_chosen_chapters() -> None:
     cards = _call("collect", _modules())
     q = _call("queue", cards, {"cards": {}}, TODAY, {"chapters": ["nn"], "newMax": -1}, seed=2)

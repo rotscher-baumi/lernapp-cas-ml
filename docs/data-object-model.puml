@@ -28,7 +28,8 @@ package "Kapitel (modules/<id>.js)" {
     +q : string  <<Frage, HTML erlaubt>>
     +a : string  <<Musterantwort, aufklappbar>>
     +k : string[][]  <<Stichwort-Gruppen für die Freitext-Prüfung, optional>>
-    +c : string[]  <<Auswahlantworten, richtige zuerst, optional>>
+    +c : string[]  <<Antworten zum Ankreuzen, richtige zuerst, optional>>
+    +ok : number  <<Anzahl richtige am Anfang von c, Standard 1, optional>>
   }
 
   class NotebookRef {

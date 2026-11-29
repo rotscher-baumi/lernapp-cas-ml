@@ -54,7 +54,7 @@
       <p class="qz-box" id="qzBox"></p>
       <div class="qz-q" id="qzQ"></div>
       <textarea id="qzOwn" rows="3" placeholder="${t('Deine Antwort (optional)', 'Your answer (optional)')}" aria-label="${t('Deine Antwort', 'Your answer')}"></textarea>
-      <div id="qzChoice" hidden><p class="qor">${t('Oder wähle:', 'Or pick one:')}</p><div class="qopts" id="qzOpts"></div></div>
+      <div id="qzChoice" hidden></div>
       <div class="btnrow"><button type="button" class="pri" id="qzShow">${t('Lösung zeigen', 'Show answer')} <kbd>${t('Leertaste', 'Space')}</kbd></button></div>
       <div class="qz-ans" id="qzAns" hidden>
         <div class="qz-mine" id="qzMine" hidden><b>${t('Deine Antwort', 'Your answer')}</b><p id="qzMineText"></p><div id="qzCheck"></div></div>
@@ -69,7 +69,7 @@
       <div class="btnrow"><button type="button" id="qzStop">${t('Runde abbrechen', 'Stop round')}</button></div>
     </div>
   </div>
-  <p class="note">${t('Tasten: Leertaste oder Enter zeigt die Lösung (im Antwortfeld Ctrl+Enter), 1, 2, 3 bewerten. Was du nicht wusstest, kommt am Ende der Runde ein zweites Mal.', 'Keys: Space or Enter shows the answer (Ctrl+Enter in the answer field), 1, 2, 3 rate it. What you didn’t know comes once more at the end of the round.')}</p>
+  <p class="note">${t('Offene Fragen und Multiple Choice kommen gemischt. Bei Multiple Choice können eine oder mehrere Antworten richtig sein: alle richtigen ankreuzen, dann «Auswahl prüfen». Tasten: Leertaste oder Enter zeigt die Lösung (im Antwortfeld Ctrl+Enter), 1, 2, 3 bewerten. Was du nicht wusstest, kommt am Ende der Runde ein zweites Mal.', 'Open questions and multiple choice come mixed. In multiple choice one or more answers can be correct: tick all correct ones, then “Check choice”. Keys: Space or Enter shows the answer (Ctrl+Enter in the answer field), 1, 2, 3 rate it. What you didn’t know comes once more at the end of the round.')}</p>
 
   <h3 id="quiz-plan">${t('So plant die App die Wiederholungen', 'How the app schedules repetitions')}</h3>
   <p>${t('Jede Frage liegt in einem von fünf Fächern (Leitner-System). Neue Fragen haben noch kein Fach. Deine Bewertung entscheidet, wohin die Frage wandert und wann sie wieder fällig ist:', 'Every question sits in one of five boxes (Leitner system). New questions have no box yet. Your rating decides where the question goes and when it is due again:')}</p>
@@ -82,7 +82,7 @@
     <li>${t('<b>Knapp:</b> bleibt im Fach (eine neue Frage kommt in Fach 1).', '<b>Barely:</b> stays in its box (a new question goes to box 1).')}</li>
     <li>${t('<b>Sicher:</b> ein Fach weiter, also längerer Abstand (eine neue Frage, die du sofort weisst, kommt in Fach 2).', '<b>Knew it:</b> one box up, so a longer gap (a new question you know at once goes to box 2).')}</li>
   </ul>
-  <p>${t('Eine Runde enthält alle fälligen Fragen der gewählten Kapitel und dazu einige neue. Die Kapitel kommen gemischt, nie zweimal dasselbe hintereinander, solange andere übrig sind. Gemischtes Üben ist anstrengender, trainiert aber genau das, was die Prüfung verlangt: zu erkennen, welches Verfahren zu einer Frage passt. «Freies Üben» fragt 20 Fragen ausserhalb des Plans ab und ändert die Fächer nicht.', 'A round contains all due questions of the chosen chapters plus a few new ones. The chapters come mixed, never the same twice in a row while others are left. Mixed practice is harder but trains exactly what the exam asks for: recognising which method fits a question. “Free practice” asks 20 questions outside the schedule and does not change the boxes.')}</p>
+  <p>${t('Eine Runde enthält alle fälligen Fragen der gewählten Kapitel und dazu einige neue, zufällig gezogen, damit nicht jeder Start mit denselben Fragen beginnt. Die Kapitel kommen gemischt, nie zweimal dasselbe hintereinander, solange andere übrig sind. Gemischtes Üben ist anstrengender, trainiert aber genau das, was die Prüfung verlangt: zu erkennen, welches Verfahren zu einer Frage passt. «Freies Üben» fragt 20 Fragen ausserhalb des Plans ab und ändert die Fächer nicht.', 'A round contains all due questions of the chosen chapters plus a few new ones, drawn at random so that not every start begins with the same questions. The chapters come mixed, never the same twice in a row while others are left. Mixed practice is harder but trains exactly what the exam asks for: recognising which method fits a question. “Free practice” asks 20 questions outside the schedule and does not change the boxes.')}</p>
   <div class="merk"><b>${t('Merksatz', 'Key point')}</b><p>${t('Erst antworten, dann aufdecken, dann ehrlich bewerten. Ein «Sicher», das nur «kommt mir bekannt vor» war, schiebt die Frage zu weit weg.', 'Answer first, then reveal, then rate honestly. A “knew it” that was only “looks familiar” pushes the question too far away.')}</p></div>
 
   <h3 id="quiz-blatt">${t('Leeres Blatt', 'Blank page')}</h3>

@@ -36,6 +36,7 @@ Stand: 2026-11-22. Ergänzt [ARCHITECTURE.md](ARCHITECTURE.md) um Ziele, Entsche
 | D15 | Die Hauptseite zeigt ein Kapitel aufs Mal (Hash-Routing in `core.js`), mit «Auf dieser Seite» und Zurück/Weiter | Mit 16 Kapiteln war die eine lange Seite mühsam zu scrollen | Kein Build-Schritt, Doppelklick funktioniert weiter; alle Kapitel bleiben im DOM (Demos, Suche), inaktive sind nur ausgeblendet. Links zwischen Kapiteln bleiben `#id` |
 | D16 | Die Übersicht beginnt mit «Neues ML-Problem: So gehst du vor»: klickbare Ablauf-Grafik über alle Kapitel, Do & Don’t und eine Projekt-Checkliste zum Abhaken (2026-11-21, Wunsch des Nutzers) | Ein Handlungsleitfaden über alle Kapitel fehlte: wann Baseline, wann Gradient Boosting, wann ein vortrainiertes Modell, wann Fine-Tuning | Ergänzt D13, ersetzt es nicht: Die Regeln stehen weiter in `<id>-best`, die Übersicht fasst nur zusammen und verlinkt dorthin. Neue Kapitel ergänzen Grafik, Do & Don’t und Checkliste im selben Schritt |
 | D17 | Kapitel «Quiz» am Ende der Hauptseite: alle Selbsttest-Fragen mit Wiederholung nach Plan (Leitner, 1/3/7/14/30 Tage), gemischt über die Kapitel, dazu leeres Blatt und Fortschritt (2026-11-22, Wunsch des Nutzers) | Übersichten lesen ist passiv; aktives Abrufen mit Abständen und gemischten Themen bleibt besser hängen | Keine eigenen Fragen, Quelle bleibt das Feld `quiz` der Kapitel. Karten-ID aus Kapitel und deutschem Fragetext (`quizDe`), darum setzt Umformulieren den Fortschritt einer Frage zurück. Kein Ablauf-SVG wie in den Fachkapiteln, sondern eine `.steps`-Zeile, weil das Kapitel ein Werkzeug ist und keinen Stoff erklärt. Kein Eintrag im Spickzettel und im Leitfaden der Übersicht |
+| D18 | Quiz zufällig und gemischt: neue Fragen zufällig gezogen, Multiple Choice mit Häkchen (eine oder mehrere richtig), jede Frage entweder als Multiple Choice oder offen (2026-11-29, Wunsch des Nutzers) | Jeder Start brachte dieselben ersten Fragen; eine Auswahl mit genau einer richtigen Antwort lässt sich durch Ausschluss raten | Neue Karten: Kapitelreihenfolge und Karten pro Kapitel gemischt, weiterhin reihum aus den Kapiteln. Eine Frage mit `c` und `k` kommt zufällig als die eine oder die andere Art, in den Kapiteln und im Quiz. Die Zahl der richtigen Antworten wird nicht angezeigt. Teilweise richtig (mehr Treffer als falsche Häkchen) schlägt «Knapp» vor |
 
 ## 4. Theming
 
@@ -84,7 +85,8 @@ Invarianten: `id` ist über alle geladenen Kapitel eindeutig (der Kern weist Dop
 | `q` | string (HTML) | Frage, als `<summary>` |
 | `a` | string (HTML) | Musterantwort, aufklappbar; bei Fragen mit Check erst nach dem Prüfen sichtbar |
 | `k` | string[][] | nein: Stichwort-Gruppen für die Freitext-Prüfung. Jede Gruppe: `[Anzeigename, Variante, …]`; sie gilt als genannt, wenn eine Variante im getippten Text vorkommt (ohne Gross/Klein und Akzente). Je Sprache eigene Stichwörter |
-| `c` | string[] | nein: Antworten zur Auswahl, die richtige zuerst (wird beim Anzeigen gemischt) |
+| `c` | string[] | nein: Antworten zum Ankreuzen (Multiple Choice mit Häkchen), die richtigen zuerst (wird beim Anzeigen gemischt); mindestens drei, mindestens eine falsche |
+| `ok` | number | nein: wie viele der ersten Antworten in `c` richtig sind (Standard 1). Die Frage verrät die Zahl nicht |
 
 ### 6.3 NotebookRef
 
