@@ -123,16 +123,20 @@ details.q.checked .qshow{display:none}
 .qin{display:block;width:100%;font:inherit;line-height:1.5;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
 .qchk{margin-top:8px;min-height:40px;padding:6px 14px}
 .qres,.qcres{margin-top:8px;padding:0;border-radius:8px;font-size:15px}
-.qres.ok,.qres.part,.qres.no,.qcres.ok,.qcres.no{padding:8px 12px}
+.qres.ok,.qres.part,.qres.no,.qcres.ok,.qcres.part,.qcres.no{padding:8px 12px}
 .qres.ok,.qcres.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
-.qres.part{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.qres.part,.qcres.part{background:var(--warn-soft);border-left:4px solid var(--warn)}
 .qres.no,.qcres.no{background:var(--warn-soft);border-left:4px solid var(--bad)}
 .qres ul{margin:6px 0;padding-left:0;list-style:none}
 .qres li.ok{color:var(--ok)} .qres li.no{color:var(--bad)}
 .qres .hint{margin:4px 0 0}
 .qor{margin:12px 0 6px;color:var(--muted);font-size:14px}
 .qopts{display:flex;flex-direction:column;gap:6px}
-.qopt{text-align:left;min-height:40px;padding:8px 12px;font-weight:400;line-height:1.4}
+.qopt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:40px;padding:8px 12px;font-weight:400;line-height:1.4;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.qopt input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.qopt:has(input:checked:not(:disabled)){border-color:var(--accent)}
+.qopt:has(input:disabled){cursor:default}
+.qchkc{margin-top:8px;min-height:40px;padding:6px 14px}
 .qopt.ok{border-color:var(--ok);background:var(--ok-soft)}
 .qopt.no{border-color:var(--bad)}
 .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
@@ -369,6 +373,7 @@ html:has(#ueberblick) #modules [id]{scroll-margin-top:0}
 .qz-rate button.sug{box-shadow:0 0 0 2px var(--accent)}
 .qz-again{border-color:var(--bad)!important}.qz-hard{border-color:var(--warn)!important}.qz-good{border-color:var(--ok)!important}
 .qz-last{font-size:13px;color:var(--muted)}
+.qz label.qopt{display:flex;flex-wrap:nowrap;font-size:15px;align-items:flex-start}
 .qz label.qz-item{display:flex;flex-wrap:nowrap;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .qz-item input{margin-top:4px;accent-color:var(--accent)}
 .qz-item.qz-key span{color:var(--muted)}

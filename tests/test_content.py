@@ -132,8 +132,9 @@ def test_decision_tree_links_to_existing_method_cards() -> None:
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed")
 def test_quiz_keywords_match_their_own_model_answer() -> None:
-    """The keyword groups of a self-test item must all occur in its model answer; each item needs 3+ choices."""
-    files = [str(p) for p in sorted((ROOT / "modules").glob("**/*.js")) if " k: [[" in p.read_text(encoding="utf-8")]
+    """Keyword groups occur in the model answer; 3+ choices, the first ``ok`` correct, at least one wrong."""
+    has_check = re.compile(r" (k|c): \[").search
+    files = [str(p) for p in sorted((ROOT / "modules").glob("**/*.js")) if has_check(p.read_text(encoding="utf-8"))]
     assert files, "no chapter has self-test items with a check"
     result = subprocess.run(
         ["node", str(ROOT / "tests" / "quiz_check_harness.js"), *files], capture_output=True, text=True, check=False

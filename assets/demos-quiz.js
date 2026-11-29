@@ -38,7 +38,8 @@
     return (h >>> 0).toString(36);
   }
 
-  // All cards of the chapters in course order: { id, ch, nav, i, q, a, k, c } (k, c: optional keyword groups and choices)
+  // All cards of the chapters in course order: { id, ch, nav, i, q, a, k, c, ok } (optional keyword groups, choices and
+  // the number of correct choices at their start)
   function collect(mods) {
     const cards = [];
     mods.forEach(function (m) {
@@ -46,7 +47,7 @@
       qs.forEach(function (it, i) {
         let id = m.id + ':' + hash(plain((de[i] || it).q));
         if (used[id]) id += '-' + (++used[id]); else used[id] = 1;
-        cards.push({ id: id, ch: m.id, nav: plain(m.nav || m.title), i: i, q: it.q, a: it.a, k: it.k, c: it.c });
+        cards.push({ id: id, ch: m.id, nav: plain(m.nav || m.title), i: i, q: it.q, a: it.a, k: it.k, c: it.c, ok: it.ok });
       });
     });
     return cards;
@@ -99,19 +100,20 @@
   }
 
   // Cards for one round: everything due in the chosen chapters plus up to newMax new cards (-1 = all new),
-  // the new ones taken in turn from the chapters in course order
+  // the new ones drawn at random, one chapter after the other in a random order, so every start brings others
   function queue(cards, state, today, opts) {
-    const sel = opts.chapters;
+    const sel = opts.chapters, rnd = opts.rnd || Math.random;
     const inSel = cards.filter(function (c) { return !sel || sel.indexOf(c.ch) >= 0; });
     const due = inSel.filter(function (c) { const s = state.cards[c.id]; return s && s.due <= today; });
     const byCh = {}, chs = [];
     inSel.forEach(function (c) { if (!state.cards[c.id]) { if (!byCh[c.ch]) { byCh[c.ch] = []; chs.push(c.ch); } byCh[c.ch].push(c); } });
+    shuffle(chs, rnd).forEach(function (ch) { shuffle(byCh[ch], rnd); });
     const fresh = [], max = opts.newMax < 0 ? Infinity : opts.newMax;
     for (let k = 0; fresh.length < max && chs.some(function (ch) { return byCh[ch].length; }); k++) {
       const g = byCh[chs[k % chs.length]];
       if (g.length) fresh.push(g.shift());
     }
-    return interleave(due.concat(fresh), opts.rnd || Math.random);
+    return interleave(due.concat(fresh), rnd);
   }
 
   // Per chapter (in course order) and in total: questions, new, per box, due today
@@ -219,8 +221,9 @@
       $('qzBar').style.width = (100 * round.pos / round.list.length) + '%';
       $('qzBox').textContent = s ? t('Fach ', 'Box ') + s.box : t('neu', 'new');
       $('qzQ').innerHTML = c.q;
+      round.mode = L.quizMode(c);
       $('qzOwn').value = '';
-      $('qzOwn').hidden = false;
+      $('qzOwn').hidden = round.mode === 'mc';
       drawChoices(c);
       $('qzAns').hidden = true;
       $('qzRate').hidden = true;
@@ -233,42 +236,36 @@
         b.innerHTML = '<kbd>' + (k + 1) + '</kbd> ' + t(g[1], g[2]) + (round.practice ? '' : '<small>' + inDays(daysBetween(d, n.due)) + '</small>');
       });
     }
-    // Multiple choice (items with c): correct choice first in the data, shuffled here; a click reveals the answer
+    // Multiple choice (round.mode 'mc'): checkboxes in random order, «Auswahl prüfen» marks them and reveals the answer
     function drawChoices(c) {
       const box = $('qzChoice');
-      box.hidden = !(c.c && c.c.length);
-      $('qzOpts').innerHTML = '';
+      box.hidden = round.mode !== 'mc';
+      box.innerHTML = box.hidden ? '' : L.choicesHtml(c);
       if (box.hidden) return;
-      const opts = c.c.map(function (txt, i) { return { txt: txt, ok: i === 0 }; });
-      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = opts[i]; opts[i] = opts[j]; opts[j] = x; }
-      opts.forEach(function (o) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'qopt';
-        b.innerHTML = o.txt;
-        b.addEventListener('click', function () {
-          const all = $('qzOpts').querySelectorAll('.qopt');
-          b.classList.add(o.ok ? 'ok' : 'no');
-          if (!o.ok) opts.forEach(function (p, i) { if (p.ok) all[i].classList.add('ok'); });
-          reveal(o.ok ? 'good' : 'again');
-        });
-        $('qzOpts').appendChild(b);
+      box.querySelector('.qchkc').addEventListener('click', function () {
+        const res = box.querySelector('.qcres');
+        if (!box.querySelector('.qopt input:checked')) { res.className = 'qcres'; res.textContent = t('Kreuze zuerst etwas an.', 'Tick something first.'); return; }
+        const r = L.markChoices(box);
+        res.className = 'qcres ' + r.level;
+        res.innerHTML = L.choiceResultHtml(r);
+        reveal(r.level === 'ok' ? 'good' : r.level === 'part' ? 'hard' : 'again');
       });
     }
     function reveal(picked) {
-      const c = round.list[round.pos], own = $('qzOwn').value.trim();
+      const c = round.list[round.pos], own = round.mode === 'mc' ? '' : $('qzOwn').value.trim();
       $('qzA').innerHTML = c.a;
       $('qzMine').hidden = !own;
       $('qzMineText').textContent = own;
-      // keyword check of the typed answer (items with k); suggests, but does not set, the rating
-      let sug = picked === 'again' || picked === 'good' ? picked : 'good';
+      // checked choices or the keyword check of the typed answer (items with k) suggest, but do not set, the rating
+      let sug = picked || 'good';
       const chk = $('qzCheck');
       chk.className = 'qres';
       chk.innerHTML = '';
-      if (picked === 'good' || picked === 'again') {
-        chk.className = 'qres ' + (picked === 'good' ? 'ok' : 'no');
-        chk.innerHTML = '<b>' + (picked === 'good' ? t('Richtig gewählt.', 'Correct choice.') : t('Nicht ganz. Die richtige Antwort ist grün markiert.', 'Not quite. The correct answer is marked green.')) + '</b>';
-        $('qzR' + sug).classList.add('sug');
+      const box = $('qzChoice');
+      if (round.mode === 'mc') {
+        if (!picked) L.markChoices(box); // answer shown without checking: mark the correct choices anyway
+        box.querySelector('.qchkc').hidden = true;
+        if (picked) $('qzR' + sug).classList.add('sug');
       } else if (own && c.k && c.k.length) {
         const r = L.checkAnswer(own, c.k);
         chk.className = 'qres ' + r.level;
@@ -278,8 +275,6 @@
       }
       $('qzLink').href = '#' + c.ch;
       $('qzLink').textContent = t('Im Kapitel nachlesen', 'Read up in the chapter') + ': ' + c.nav + ' →';
-      $('qzOpts').querySelectorAll('.qopt').forEach(function (x) { x.disabled = true; });
-      $('qzChoice').hidden = !(c.c && c.c.length); // choices stay visible with the marked result
       $('qzOwn').hidden = true; // shown again as «Deine Antwort» next to the solution
       $('qzAns').hidden = false;
       $('qzRate').hidden = false;
@@ -328,7 +323,7 @@
       if (!round || !visible() || e.ctrlKey || e.metaKey || e.altKey) return;
       const typing = /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName);
       if (!$('qzShow').hidden) {
-        if (e.target.classList && e.target.classList.contains('qopt')) return;
+        if (e.target.closest && e.target.closest('#qzChoice')) return; // ticking and «Auswahl prüfen» work as usual
         if ((e.key === 'Enter' && (e.ctrlKey || !typing)) || (e.key === ' ' && !typing)) { e.preventDefault(); reveal(); }
         return;
       }

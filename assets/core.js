@@ -70,6 +70,13 @@
       const n = rows.filter(function (r) { return r.hit; }).length;
       return { rows: rows, n: n, all: n === rows.length, level: n === rows.length ? 'ok' : n * 2 >= rows.length ? 'part' : 'no' };
     },
+    // Multiple choice: it.c = choices, the first it.ok (default 1) are correct. An item with choices and keywords is
+    // asked as either, at random, so a question is a multiple-choice or an open one each time it comes.
+    quizMode: function (it, rnd) { return quizMode(it, rnd); },
+    choicesHtml: function (it) { return choicesHtml(it); },
+    choiceResult: function (ticked) { return choiceResult(ticked); },
+    choiceResultHtml: function (r) { return choiceResultHtml(r); },
+    markChoices: function (box) { return markChoices(box); },
     t: t,
     // store(key) reads, store(key, text) writes localStorage (and the server copy); errors return null
     store: function (key, val) { return store(key, val); },
@@ -215,22 +222,57 @@
     return String(x).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
       .replace(/[^a-z0-9\u03b1-\u03c9]+/g, ' ').trim();
   }
+  function quizMode(it, rnd) {
+    const mc = !!(it.c && it.c.length), open = !!(it.k && it.k.length);
+    if (mc && open) return (rnd || Math.random)() < 0.5 ? 'mc' : 'open';
+    return mc ? 'mc' : 'open';
+  }
+  // Choices as checkboxes in random order (data-ok marks the correct ones), a check button and the result field
+  function choicesHtml(it) {
+    const n = it.ok || 1;
+    const opts = it.c.map(function (txt, i) { return { txt: txt, ok: i < n }; });
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = opts[i]; opts[i] = opts[j]; opts[j] = x; }
+    return '<p class="qor">' + t('Kreuze alle richtigen an (eine oder mehrere):', 'Tick all correct ones (one or more):') + '</p><div class="qopts">' +
+      opts.map(function (o) { return '<label class="qopt" data-ok="' + (o.ok ? 1 : 0) + '"><input type="checkbox"><span>' + o.txt + '</span></label>'; }).join('') +
+      '</div><button type="button" class="qchkc">' + t('Auswahl prüfen', 'Check choice') + '</button><div class="qcres" aria-live="polite"></div>';
+  }
+  // ticked: [{ ok, on }] per shown choice → { hit, missed, wrong, total, level: 'ok' | 'part' | 'no' }
+  function choiceResult(ticked) {
+    const hit = ticked.filter(function (x) { return x.ok && x.on; }).length;
+    const total = ticked.filter(function (x) { return x.ok; }).length;
+    const wrong = ticked.filter(function (x) { return !x.ok && x.on; }).length;
+    const level = hit === total && !wrong ? 'ok' : hit > wrong ? 'part' : 'no';
+    return { hit: hit, missed: total - hit, wrong: wrong, total: total, level: level };
+  }
+  function choiceResultHtml(r) {
+    if (r.level === 'ok') return '<b>' + t('Richtig: alle richtigen angekreuzt, keine falsche.', 'Correct: all correct ones ticked, no wrong one.') + '</b>';
+    return '<b>' + (r.level === 'part' ? t('Teilweise: ', 'Partly: ') : t('Nicht richtig: ', 'Not right: ')) + r.hit + ' / ' + r.total + t(' richtige', ' correct') +
+      (r.wrong ? ', ' + r.wrong + t(' falsche angekreuzt', ' wrong ticked') : '') + '.</b> ' +
+      t('Grün = richtig, rot = falsch angekreuzt.', 'Green = correct, red = wrongly ticked.');
+  }
+  // Mark the shown choices after a check, disable them and return the result
+  function markChoices(box) {
+    const labels = Array.prototype.slice.call(box.querySelectorAll('.qopt'));
+    const ticked = labels.map(function (l) { return { ok: l.getAttribute('data-ok') === '1', on: l.querySelector('input').checked, el: l }; });
+    ticked.forEach(function (x) {
+      x.el.classList.toggle('ok', x.ok);
+      x.el.classList.toggle('no', !x.ok && x.on);
+      x.el.querySelector('input').disabled = true;
+    });
+    return choiceResult(ticked);
+  }
   function quizItem(it) {
-    const check = !!(it.k && it.k.length) || !!(it.c && it.c.length);
-    const kAttr = it.k && it.k.length ? ' data-k="' + esc(JSON.stringify(it.k)) + '"' : '';
-    let h = '<details class="q"' + (check ? ' data-check="1"' + kAttr : '') + '><summary>' + it.q + '</summary>';
-    if (check) {
+    const mode = quizMode(it);
+    const open = mode === 'open' && !!(it.k && it.k.length), mc = mode === 'mc';
+    const kAttr = open ? ' data-k="' + esc(JSON.stringify(it.k)) + '"' : '';
+    let h = '<details class="q"' + (open || mc ? ' data-check="1"' + kAttr : '') + '><summary>' + it.q + '</summary>';
+    if (open || mc) {
       h += '<div class="qa">';
-      if (it.k && it.k.length) {
+      if (open) {
         h += '<textarea class="qin" rows="3" placeholder="' + t('Deine Antwort in eigenen Worten …', 'Your answer in your own words …') + '" aria-label="' + t('Deine Antwort', 'Your answer') + '"></textarea>' +
           '<button type="button" class="qchk">' + t('Antwort prüfen', 'Check answer') + '</button><div class="qres" aria-live="polite"></div>';
       }
-      if (it.c && it.c.length) {
-        const opts = it.c.map(function (txt, i) { return { txt: txt, ok: i === 0 }; });
-        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = opts[i]; opts[i] = opts[j]; opts[j] = x; }
-        h += '<p class="qor">' + (it.k && it.k.length ? t('Oder wähle:', 'Or pick one:') : t('Wähle:', 'Pick one:')) + '</p><div class="qopts">' +
-          opts.map(function (o) { return '<button type="button" class="qopt" data-ok="' + (o.ok ? 1 : 0) + '">' + o.txt + '</button>'; }).join('') + '</div><div class="qcres" aria-live="polite"></div>';
-      }
+      if (mc) h += choicesHtml(it);
       h += '<button type="button" class="qshow">' + t('Musterantwort zeigen', 'Show model answer') + '</button></div>';
     }
     return h + '<div class="a">' + it.a + '</div></details>';
@@ -259,17 +301,18 @@
       });
     }
     d.querySelector('.qshow').addEventListener('click', function () { d.classList.add('checked'); });
-    d.querySelectorAll('.qopt').forEach(function (b) {
-      b.addEventListener('click', function () {
-        const right = b.getAttribute('data-ok') === '1';
-        d.querySelectorAll('.qopt').forEach(function (o) { o.disabled = true; o.classList.toggle('ok', o.getAttribute('data-ok') === '1'); });
-        if (!right) b.classList.add('no');
+    const chkc = d.querySelector('.qchkc');
+    if (chkc) {
+      chkc.addEventListener('click', function () {
         const res = d.querySelector('.qcres');
-        res.className = 'qcres ' + (right ? 'ok' : 'no');
-        res.textContent = right ? t('Richtig.', 'Correct.') : t('Nicht ganz. Die richtige Antwort ist grün markiert.', 'Not quite. The correct answer is marked green.');
+        if (!d.querySelector('.qopt input:checked')) { res.className = 'qcres'; res.textContent = t('Kreuze zuerst etwas an.', 'Tick something first.'); return; }
+        const r = markChoices(d);
+        chkc.disabled = true;
+        res.className = 'qcres ' + (r.level === 'part' ? 'part' : r.level);
+        res.innerHTML = choiceResultHtml(r);
         d.classList.add('checked');
       });
-    });
+    }
   }
 
   function wireNav() {
