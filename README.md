@@ -22,14 +22,14 @@ lernapp/
   assets/
     style.css       Design (hell und dunkel)
     core.js         Navigation, Sprache, Theme, Selbsttest; gemeinsame Helfer (mulberry32, gauss, drag, setRange)
-    demos-<id>.js   Demo-Code der grossen Kapitel (ml, klass, unsup, nn, cnn, cv, det, gen; `demos-modell.js` für den Praxis-Teil von `uebersicht.js`), das Kapitel in modules/ ruft ihn in init() auf
-                    (`demos-nn.js` liefert auch die zwei klickbaren SVG-Grafiken des Kapitels Neural Networks: `LernApp.nnFlow` Ablauf, `LernApp.nnConcept` Hauptkonzept; die Kapitel CNN, Image Processing, Object Detection & Segmentation und Generative Models nutzen `nnFlow` mit eigenem `id` für die Pfeil-Marker; `demos-det.js` liefert zusätzlich `LernApp.detFig` mit den statischen SVG-Grafiken des Kapitels Object Detection & Segmentation, die `modules/det.js` und `modules/en/det.js` in ihrem `html` aufrufen; ebenso `demos-gen.js` mit `LernApp.genFig` für Generative Models und `demos-cnn.js` mit `LernApp.cnnFig` für die SimCLR-Grafik des Kapitels CNN)
+    demos-<id>.js   Demo-Code der grossen Kapitel (ml, klass, unsup, nn, cnn, cv, det, gen, nlp, trans; `demos-modell.js` für den Praxis-Teil von `uebersicht.js`), das Kapitel in modules/ ruft ihn in init() auf
+                    (`demos-nn.js` liefert auch die zwei klickbaren SVG-Grafiken des Kapitels Neural Networks: `LernApp.nnFlow` Ablauf, `LernApp.nnConcept` Hauptkonzept; die Kapitel CNN, Image Processing, Object Detection & Segmentation, Generative Models, Text & NLP und Transformer nutzen `nnFlow` mit eigenem `id` für die Pfeil-Marker; `demos-nlp.js` liefert `LernApp.flowWire` (Klick-Logik der Ablaufgrafik), das auch `demos-trans.js` nutzt; `demos-det.js` liefert zusätzlich `LernApp.detFig` mit den statischen SVG-Grafiken des Kapitels Object Detection & Segmentation, die `modules/det.js` und `modules/en/det.js` in ihrem `html` aufrufen; ebenso `demos-gen.js` mit `LernApp.genFig` für Generative Models und `demos-cnn.js` mit `LernApp.cnnFig` für die SimCLR-Grafik des Kapitels CNN)
     demos-quiz.js   Kapitel Quiz: Wiederholung nach Plan (Leitner), leeres Blatt, Fortschritt; reine Logik in `LernApp.quizLogic`
     demos-*.js      geteilte Demos (Mathe, k-Means)
     search.js       Volltextsuche der Hauptseite: klebende Leiste über den Kapitel-Chips, Trefferliste, ▲▼, Markierung (CSS Custom Highlight API)
     notebook-data.js  aus den Notebooks erzeugt (nicht von Hand ändern)
   modules/          ein Kapitel pro Datei
-    ds.js git.js python.js pandas.js viz.js hood.js mathe*.js ml.js klass.js unsup.js nn.js cnn.js cv.js det.js gen.js uebersicht.js quiz.js titanic.js
+    ds.js git.js python.js pandas.js viz.js hood.js mathe*.js ml.js klass.js unsup.js nn.js cnn.js cv.js det.js gen.js nlp.js trans.js uebersicht.js quiz.js titanic.js
     kompakt.js      Spickzettel «Alles kompakt» (kein eigenes Kapitel: `LernApp.kompakt.de`/`.en`, von uebersicht.js unter `#kompakt` eingebettet)
     en/             englische Texte je Kapitel
     _vorlage.js     Vorlage für ein neues Kapitel

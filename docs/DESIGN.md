@@ -145,4 +145,4 @@ Automatische Tests: `pytest` (Server, Notebooks, JS-Syntax, Planung des Quiz). Z
 ## 8. Offene Punkte
 
 - `assets/notebook-data.js` und das Feld `exercises` sind Altlasten der entfernten Browser-Übungen. Entfernen, sobald `scripts/build_notebook.js` nicht mehr gebraucht wird.
-- Die Kurstermine im Überblick sind von Hand gepflegt (Stand 2026-11-19, Stundenplan vom 2026-06-09) und müssen gegen den Stundenplan geprüft werden.
+- Die Kurstermine im Überblick sind von Hand gepflegt (Stand 2026-11-30, Stundenplan vom 2026-06-09) und müssen gegen den Stundenplan geprüft werden.
