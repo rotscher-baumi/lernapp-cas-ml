@@ -383,3 +383,24 @@ html:has(#ueberblick) #modules [id]{scroll-margin-top:0}
 .qz-prog tr.qz-total td{font-weight:600;border-top:2px solid var(--line)}
 #qzReset.armed{border-color:var(--bad);color:var(--bad)}
 .qz textarea[hidden]{display:none}
+/* Text & NLP, Transformer: tokens, small matrices, probability bars */
+.nlp-toks{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}
+.nlp-tok{font-family:var(--f-mono);font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.nlp-tok.sub{border-color:var(--accent);background:var(--accent-soft)}
+.demo textarea,.nlp-docs input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.nlp-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:8px 0}
+table.nlp-small{min-width:0;width:auto;font-size:13px}
+table.nlp-small th,table.nlp-small td{padding:4px 7px;text-align:center}
+table.nlp-mat th.nlp-v{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:400;font-family:var(--f-mono);font-size:12px}
+table.nlp-mat tr.on th,table.nlp-lev td.on{outline:2px solid var(--accent)}
+table.nlp-mat .nlp-idf td{color:var(--muted);font-size:12px}
+.nlp-doc{min-height:32px;padding:2px 8px}
+.nlp-bars{display:grid;gap:4px;margin:8px 0}
+.nlp-bar{display:grid;grid-template-columns:110px 1fr 48px;gap:8px;align-items:center;font-size:13px}
+.nlp-bar span{font-family:var(--f-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlp-bar i{display:block;height:14px;background:var(--accent);border-radius:3px;min-width:2px}
+.nlp-bar b{font-family:var(--f-mono);font-weight:400;text-align:right}
+.nlp-gen{font-family:var(--f-mono);font-size:14px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--bg);min-height:1.5em}
+.att-row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.att-row button{font-family:var(--f-mono);font-size:13px;min-height:34px;padding:4px 8px;font-weight:400}
+.att-row button.q{outline:2px solid var(--warn)}
