@@ -110,7 +110,7 @@ Konfiguration über Umgebungsvariablen: `HOST`, `PORT`, `STATE_FILE`, `JUPYTER_H
 
 - `tools/build_notebook_exercises.py` erzeugt `assets/notebook-data.js` aus den Übungs-Notebooks (`--check` prüft, `--verify` lässt alle Lösungen gegen ihre Prüfung laufen). Seit die Code-Übungen aus der App entfernt sind, lädt keine Seite diese Datei mehr; das Werkzeug bleibt für die Notebooks.
 - `scripts/build_notebook.js` und `scripts/build_lernhilfe_notebook.js` laufen mit Node und erzeugen aus den Modulen die Notebooks `Lernapp_Uebungen.ipynb` und `Lernapp_Lernhilfe.ipynb`.
-- Prüfung: `ruff check .`, `ruff format --check server.py tools tests`, `pyright` und `pytest` (Befehle mit `.venv`-Pfad in `AGENTS.project.md`). `pytest -m slow` führt zusätzlich alle Beispiel-Notebooks vollständig aus.
+- Prüfung: `ruff check .`, `ruff format --check server.py tools tests`, `pyright` und `pytest` (Befehle mit `.venv`-Pfad in `AGENTS.md`). `pytest -m slow` führt zusätzlich alle Beispiel-Notebooks vollständig aus.
 
 ## Quiz
 

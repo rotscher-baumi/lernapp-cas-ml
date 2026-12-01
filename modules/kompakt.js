@@ -1,7 +1,7 @@
 /* Cheat sheet «Alles kompakt», shown inside the chapter uebersicht (section #kompakt, after «Welches Modell wann?»).
  * A short form of the chapters ml, klass, unsup, nn, cnn, cv, det, gen, nlp and trans; it also holds the one list of methods
  * (cards #v-<method>, linked from the decision tree in uebersicht.js).
- * Rule (AGENTS.project.md): whenever one of these chapters changes in content, update the matching table here and in modules/en/kompakt.js. */
+ * Rule (AGENTS.md): whenever one of these chapters changes in content, update the matching table here and in modules/en/kompakt.js. */
 LernApp.kompakt = LernApp.kompakt || {};
 LernApp.kompakt.de = `
   <h3 id="kompakt">Alles kompakt: der Spickzettel</h3>
