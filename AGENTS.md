@@ -1,4 +1,4 @@
-# AGENTS.project.md — lernapp-cas-ml
+# AGENTS.md — lernapp-cas-ml
 
 **Project-only.** Portable rules live in GLOBAL (`rotscher-baumi/GLOBAL`: `AGENTS.md`, `rules/`); this repository keeps no copy.
 
