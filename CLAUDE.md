@@ -1,1 +1,1 @@
-@AGENTS.project.md
+@AGENTS.md
