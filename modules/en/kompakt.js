@@ -11,8 +11,10 @@ LernApp.kompakt.en = `
     <li><b>Classification:</b> Supervised with given classes: every example is assigned to one class. <a href="#klass">→</a></li>
     <li><b>AUC:</b> Area under the ROC curve. It says how likely a random positive case gets a higher score than a random negative one (0.5 = chance, 1 = perfect), independent of the threshold. <a href="#klass-auc">→</a></li>
     <li><b>Unsupervised:</b> There is no target column. You look for structure and relationships in the data (clustering, dimensionality reduction, anomalies). <a href="#unsup">→</a></li>
+    <li><b>Self-supervised:</b> No human labels needed, the target is hidden in the data itself: recognise two views of the same image (SimCLR), guess masked words or the next token (BERT, GPT). This is how large models are pretrained. <a href="#cnn-simclr">→</a></li>
+    <li><b>Reinforcement learning:</b> An agent learns by trial and error in an environment and gets rewards instead of correct answers. In this course only as RLHF when fine-tuning LLMs. <a href="#trans-llm">→</a></li>
     <li><b>Neural Network:</b> Many weighted sums (like linear regressions), each with a nonlinear activation function, linked in layers to form a network. <a href="#nn">→</a></li>
-    <li><b>CNN:</b> Neural network for images. The pixels are not flattened into a vector. A filter with shared weights slides over the image, so the neighbourhood is preserved. <a href="#cnn">→</a></li>
+    <li><b>CNN:</b> Neural network for images. The pixels are not flattened into a vector. A filter with shared weights slides over the image, so the neighbourhood is preserved. A CNN is an architecture, not a learning paradigm: usually trained supervised, as an autoencoder, GAN or with SimCLR also without labels. <a href="#cnn">→</a></li>
     <li><b>Image Processing:</b> Process or repair images, e.g. blurring, denoising, deblurring, super-resolution. <a href="#cv">→</a></li>
     <li><b>Object Detection:</b> Find objects in an image: box, class and score per object (e.g. YOLO, Faster R-CNN). <a href="#det-detection">→</a></li>
     <li><b>Segmentation:</b> Every pixel gets a class (semantic segmentation), e.g. with a U-Net. SAM cuts out one object by prompt. <a href="#det-seg">→</a></li>

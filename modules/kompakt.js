@@ -14,8 +14,10 @@ LernApp.kompakt.de = `
     <li><b>Classification:</b> Supervised mit vorgegebenen Klassen: Jedes Beispiel wird einer Klasse zugeordnet. <a href="#klass">→</a></li>
     <li><b>AUC:</b> Fläche unter der ROC-Kurve. Sie gibt an, wie wahrscheinlich ein zufälliger positiver Fall einen höheren Score bekommt als ein zufälliger negativer (0,5 = Zufall, 1 = perfekt), unabhängig vom Threshold. <a href="#klass-auc">→</a></li>
     <li><b>Unsupervised:</b> Es gibt keine Zielspalte. Man sucht Struktur und Zusammenhänge in den Daten (Clustering, Dimensionsreduktion, Anomalien). <a href="#unsup">→</a></li>
+    <li><b>Self-supervised:</b> Keine Labels von Menschen nötig, das Ziel steckt in den Daten selbst: zwei Ansichten desselben Bildes erkennen (SimCLR), verdeckte Wörter oder das nächste Token erraten (BERT, GPT). So werden grosse Modelle vortrainiert. <a href="#cnn-simclr">→</a></li>
+    <li><b>Reinforcement Learning:</b> Ein Agent lernt durch Ausprobieren in einer Umgebung und bekommt dafür Belohnungen statt richtiger Antworten. Im Kurs nur als RLHF beim Feinschliff von LLMs. <a href="#trans-llm">→</a></li>
     <li><b>Neural Network:</b> Viele gewichtete Summen (wie lineare Regressionen), jeweils mit nichtlinearer Activation Function, in Schichten zu einem Netz verknüpft. <a href="#nn">→</a></li>
-    <li><b>CNN:</b> Neural Network für Bilder. Die Pixel werden nicht zu einem Vektor abgeflacht. Ein Filter mit geteilten Gewichten gleitet über das Bild, darum bleibt die Nachbarschaft erhalten. <a href="#cnn">→</a></li>
+    <li><b>CNN:</b> Neural Network für Bilder. Die Pixel werden nicht zu einem Vektor abgeflacht. Ein Filter mit geteilten Gewichten gleitet über das Bild, darum bleibt die Nachbarschaft erhalten. CNN ist eine Architektur, keine Lernart: meist supervised trainiert, als Autoencoder, GAN oder mit SimCLR auch ohne Labels. <a href="#cnn">→</a></li>
     <li><b>Image Processing:</b> Bilder verarbeiten oder reparieren, z. B. Blurring, Denoising, Deblurring, Super-Resolution. <a href="#cv">→</a></li>
     <li><b>Object Detection:</b> Objekte in einem Bild finden: Box, Klasse und Score pro Objekt (z. B. YOLO, Faster R-CNN). <a href="#det-detection">→</a></li>
     <li><b>Segmentation:</b> Jeder Pixel bekommt eine Klasse (Semantic Segmentation), z. B. mit U-Net. SAM trennt ein Objekt per Prompt ab. <a href="#det-seg">→</a></li>

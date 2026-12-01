@@ -515,6 +515,7 @@ ${vorgehen}
       </div>
     </div>
   </div>
+  <p>${t('Der Baum deckt die zwei Grundfälle ab. Daneben gibt es <b>Self-supervised Learning</b>: Das Modell erzeugt die Labels aus den Daten selbst und wird so ohne menschliche Labels vortrainiert (<a href="#v-simclr">SimCLR</a>, BERT, GPT). Danach nutzt du es meist supervised weiter, siehe Transfer Learning. <b>Reinforcement Learning</b> lernt über Belohnungen in einer Umgebung und kommt im Kurs nur als RLHF bei LLMs vor. Ob ein CNN oder Transformer supervised oder ohne Labels lernt, hängt am Trainingsziel, nicht an der Architektur.', 'The tree covers the two basic cases. Besides them there is <b>self-supervised learning</b>: the model creates the labels from the data itself and is pretrained without human labels (<a href="#v-simclr">SimCLR</a>, BERT, GPT). Afterwards you usually reuse it supervised, see transfer learning. <b>Reinforcement learning</b> learns from rewards in an environment and appears in this course only as RLHF for LLMs. Whether a CNN or transformer learns supervised or without labels depends on the training objective, not on the architecture.')}</p>
   <div class="merk">${t('<b>Merksatz</b><p>Beginne immer mit einem einfachen Modell als Baseline. Ein komplexeres Modell lohnt sich nur, wenn es auf der Validierung klar besser ist.</p>', '<b>Key point</b><p>Always start with a simple model as a baseline. A more complex model is only worth it if it is clearly better on the validation set.</p>')}</div>
 ${LernApp.kompakt[LernApp.lang] || LernApp.kompakt.de}
 ${praxis}
