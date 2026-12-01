@@ -36,7 +36,7 @@ Python 3.12 in the project's own `.venv/` (git-ignored); `server.py` starts Jupy
 
 ## Data/ML notebooks
 
-`rules/data-ml.md` applies to the example notebooks in `notebooks/beispiele/` as far as they teach with data: seeds are fixed (`SEED = 42`), scalers and selectors are fitted on the training part only, and every model result is shown next to a naive baseline with the sample size. Random splits are intentional on the course datasets (teaching i.i.d. train/test, cross-validation); a chronological split is shown where the topic is time series. Datasets are scikit-learn built-ins, generated data or the public Kaggle Titanic file; no schema checks, because no dataset is fetched or merged by the app.
+GLOBAL `rules/data-ml.md` applies to the example notebooks in `notebooks/beispiele/` as far as they teach with data (`SEED = 42`). Random splits are intentional on the course datasets (teaching i.i.d. train/test, cross-validation); a chronological split is shown where the topic is time series. Datasets are scikit-learn built-ins, generated data or the public Kaggle Titanic file; no schema checks, because no dataset is fetched or merged by the app.
 
 ## Fast Configuration
 
