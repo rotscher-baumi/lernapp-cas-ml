@@ -71,7 +71,7 @@ class TestHostedCopy:
         assert page["pressed"] == {"local": "false", "colab": "true"}
         assert page["localDisabled"] is True
         assert page["localTitle"]
-        assert page["examples"] == 7
+        assert page["examples"] == len(list((ROOT / "notebooks" / "beispiele").glob("*.ipynb")))
         assert page["others"] == 7
         assert page["firstLink"] == f"{COLAB}beispiele/01_Regression.ipynb"
 
